@@ -1,0 +1,48 @@
+name: Publicar InvestHub
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["android/**", "**.md"]
+  schedule:
+    # Pregão da B3 (10h–18h em Brasília = 13h–21h UTC), dias úteis: cotações a cada 15 min.
+    - cron: "*/15 13-21 * * 1-5"
+    # Fora do pregão: de hora em hora, para as notícias.
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Gerar o painel (Next.js, export estático com cotações e notícias do momento)
+        run: |
+          npm ci
+          npm run build:static
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          # Resumo de IA por ativo (opcional): sem a chave, sai o resumo automático.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Reaproveita os resumos já publicados enquanto forem recentes (economiza chamadas).
+          INSIGHTS_REUSE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      - name: Conferir se as cotações vieram da fonte real
+        run: node -e "const q=require('./out/api/market/quotes.json');console.log('fonte:',q.source,'| IBOV',q.index.price,'| aviso:',q.notice||'-')"
+      - name: Enviar para gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./out
+          publish_branch: gh-pages
+          commit_message: "InvestHub: atualiza cotações e notícias"
