@@ -27,6 +27,15 @@
   --shadow: 0 1px 3px rgb(15 23 42 / 0.06), 0 1px 2px rgb(15 23 42 / 0.04);
   --shadow-lg: 0 12px 32px -12px rgb(15 23 42 / 0.18), 0 2px 6px rgb(15 23 42 / 0.05);
   --overlay: rgb(15 23 42 / 0.45);
+  /* Séries dos gráficos (paleta categórica validada para daltonismo, ordem fixa). */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   color-scheme: light;
@@ -56,6 +65,14 @@
   --shadow: 0 1px 3px rgb(0 0 0 / 0.35);
   --shadow-lg: 0 16px 40px -12px rgb(0 0 0 / 0.6);
   --overlay: rgb(2 6 23 / 0.7);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
   color-scheme: dark;
 }
 

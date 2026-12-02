@@ -13,11 +13,13 @@ import { InternationalPanel } from "@/components/international/InternationalPane
 import { CryptoPanel } from "@/components/crypto/CryptoPanel";
 import { TreasuryPanel } from "@/components/treasury/TreasuryPanel";
 import { NewsPanel } from "@/components/news/NewsPanel";
+import { PortfolioPanel } from "@/components/portfolio/PortfolioPanel";
 
 const STORAGE_KEY = "painel:tab";
 
 const PANELS: Record<TabId, React.ComponentType> = {
   acoes: StocksPanel,
+  carteira: PortfolioPanel,
   internacional: InternationalPanel,
   cripto: CryptoPanel,
   tesouro: TreasuryPanel,
@@ -29,6 +31,12 @@ export function Dashboard() {
   const [briefingOpen, setBriefingOpen] = useState(false);
 
   useEffect(() => {
+    // ?aba=carteira (links de login e de confirmação de e-mail) tem prioridade.
+    const fromUrl = new URLSearchParams(window.location.search).get("aba") as TabId | null;
+    if (fromUrl && TABS.some((t) => t.id === fromUrl)) {
+      setActive(fromUrl);
+      return;
+    }
     try {
       const saved = localStorage.getItem(STORAGE_KEY) as TabId | null;
       if (saved && TABS.some((t) => t.id === saved)) setActive(saved);
@@ -54,11 +62,11 @@ export function Dashboard() {
       {/* Topo fixo: faixa de última hora + cabeçalho. */}
       <div className="sticky top-0 z-30 bg-bg pt-[var(--safe-top)]">
         <BreakingNewsBar />
-        <AppHeader active={active} onChange={select} onOpenBriefing={() => setBriefingOpen(true)} />
+        <AppHeader active={active} onChange={select} onOpenBriefing={() => setBriefingOpen(true)} onOpenPortfolio={() => select("carteira")} />
       </div>
 
       <main className="mx-auto max-w-7xl px-4 pt-5 pb-28 sm:px-6 md:pb-12 lg:px-8">
-        <MarketStrip />
+        {active !== "carteira" && <MarketStrip />}
         <h1 className="mb-5 text-xl font-semibold tracking-tight sm:text-2xl">{tab.title}</h1>
         <AnimatePresence mode="wait" initial={false}>
           <motion.section

@@ -1,6 +1,7 @@
 type IconName =
   | "chart" | "shield" | "news" | "sun" | "moon" | "external" | "close"
-  | "refresh" | "arrow-up" | "arrow-down" | "info" | "globe" | "bolt" | "sparkles" | "filter" | "coin";
+  | "refresh" | "arrow-up" | "arrow-down" | "info" | "globe" | "bolt" | "sparkles" | "filter" | "coin"
+  | "wallet" | "plus" | "trash" | "pencil" | "user" | "logout" | "search" | "mail" | "lock" | "check";
 
 const PATHS: Record<IconName, string> = {
   chart: "M3 17l5-5 4 4 8-9M14 7h6v6",
@@ -19,6 +20,16 @@ const PATHS: Record<IconName, string> = {
   sparkles: "M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z",
   filter: "M3 5h18l-7 8v6l-4 2v-8L3 5z",
   coin: "M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 8h4a2 2 0 010 4h-4h4.5a2 2 0 010 4h-4.5V8zM11 6.5V8M11 16v1.5",
+  wallet: "M4 7a2 2 0 012-2h11a1 1 0 011 1v2M4 7v11a2 2 0 002 2h13a1 1 0 001-1v-3M4 7a2 2 0 002 2h13a1 1 0 011 1v3M20 13h-4a1.5 1.5 0 000 3h4v-3z",
+  plus: "M12 5v14M5 12h14",
+  trash: "M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3",
+  pencil: "M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4",
+  user: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0",
+  logout: "M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l5-5-5-5M15 12H3",
+  search: "M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4",
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+  lock: "M6 11h12v10H6zM8 11V7a4 4 0 018 0v4",
+  check: "M5 12l5 5L20 7",
 };
 
 export function Icon({ name, className = "size-5" }: { name: IconName; className?: string }) {

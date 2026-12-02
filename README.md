@@ -1,11 +1,13 @@
 # InvestHub
 
-**🔗 Link público: https://matoseb-stack.github.io/investhub/**
+**🔗 Link público: https://investhub10.vercel.app/**
 
 Projeto derivado do painel em `matoseb-stack/rotina` (`web-investimentos/`). O app
 Android (Jetpack Compose) está em [`android/`](android/).
 
-Painel de investimentos com **cotações e gráficos reais** da B3, de Wall Street
+Painel de investimentos com **carteira pessoal com login** (preço médio,
+rentabilidade x CDI/Ibovespa/IPCA, proventos e metas de alocação),
+**cotações e gráficos reais** da B3, de Wall Street
 e de **criptomoedas (ao vivo, a cada 1 s)**, **central de notícias com 13
 veículos** (Brasil, internacional e cripto), **resumo de IA** explicando por que
 cada ativo sobe ou cai, **faixa de última hora ao vivo** e **resumo "O que você
@@ -29,18 +31,20 @@ laptop, PC ou celular e pode ser instalado como app (PWA).
 
 | O quê | Fonte | Atualização |
 |---|---|---|
-| Ações da B3, Ibovespa | Yahoo Finance (atraso de até 15 min) | 60 s na Vercel · 15 min no GitHub Pages durante o pregão |
+| Ações da B3, Ibovespa | Yahoo Finance (atraso de até 15 min) | 60 s |
 | Ações e ETFs dos EUA, S&P 500, Nasdaq | Yahoo Finance | idem |
 | Criptomoedas (BTC, ETH, SOL, BNB, XRP, ADA, USDT, USDC) | Coinbase WebSocket (ao vivo) + Yahoo Finance (gráficos) | **1 s** no navegador |
 | Capitalização, volume 24 h, ranking, dominância do BTC | CoinGecko | 5 min |
 | Dólar comercial (USD/BRL) | Yahoo Finance (`BRL=X`) | idem |
-| Gráficos 1D · 5D · 1M · 6M · 1Y · ALL | Yahoo Finance (histórico real) | 5 min na Vercel · 15 min no Pages |
+| Gráficos 1D · 5D · 1M · 6M · 1Y · ALL | Yahoo Finance (histórico real) | 5 min |
 | Selic Meta, CDI, IPCA 12m | Banco Central (SGS 432, 4389, 13522) | 1 h |
-| Notícias gerais | Valor, Folha, InfoMoney, Investing.com Brasil, Estadão, Bloomberg, Reuters, CNBC, FT, WSJ, CoinDesk, Cointelegraph Brasil, CriptoFácil | 5 min na Vercel (o navegador consulta a cada 2 min) · 1 h no Pages |
-| Notícias por cripto | CoinDesk, Cointelegraph Brasil, CriptoFácil (+ busca no Google News) | 15 min na Vercel · 1 h no Pages |
+| Notícias gerais | Valor, Folha, InfoMoney, Investing.com Brasil, Estadão, Bloomberg, Reuters, CNBC, FT, WSJ, CoinDesk, Cointelegraph Brasil, CriptoFácil | 5 min (o navegador consulta a cada 2 min) |
+| Notícias por cripto | CoinDesk, Cointelegraph Brasil, CriptoFácil (+ busca no Google News) | 15 min |
 | Resumo de IA por ativo | Claude (API da Anthropic), com cotações e manchetes reais | 30 min |
 | Notícias por ação (B3) | Folha de S.Paulo (página do tópico ou busca) | idem |
 | Notícias por ação (EUA) | Reuters, Bloomberg, CNBC, WSJ, FT, MarketWatch, Barron's (via Google News, em inglês) | idem |
+| Carteira: qualquer ativo da B3, EUA ou cripto | Yahoo Finance (busca, cotação, histórico diário, proventos, desdobramentos) | 60 s com a aba aberta |
+| Carteira: CDI, Selic, IPCA | Banco Central (SGS 12, 11 e 433) | 6 h |
 | Taxas dos títulos do Tesouro | **simuladas** (o Tesouro desativou a API pública) | 1 s |
 
 > **O loop de 1 segundo.** Cripto negocia 24 h e a Coinbase transmite cada
@@ -66,6 +70,32 @@ Sobre os veículos:
 ---
 
 ## O que tem no painel
+
+### Minha carteira (novo)
+Cada pessoa cria uma conta (e-mail e senha, link mágico por e-mail ou Google)
+e acompanha a própria carteira em qualquer aparelho.
+
+- **Lançamentos:** compras e vendas de ações, FIIs, ETFs, BDRs, ações e ETFs
+  americanos e cripto (busca por ticker ou nome, preço do dia preenchido
+  sozinho, dólar da data para ativos em US$); títulos de renda fixa (CDB,
+  LCI/LCA, Tesouro, debêntures… em % do CDI, % da Selic, prefixado ou IPCA+);
+  proventos avulsos. Várias carteiras por conta.
+- **Resumo:** patrimônio, valor aplicado, lucro, rentabilidade e proventos dos
+  últimos 12 meses, evolução do patrimônio x aplicado e composição.
+- **Ativos:** preço médio (com taxas), cotação, variação do dia, saldo, lucro e
+  % da carteira, por classe. Desdobramentos e bonificações ajustam a
+  quantidade sozinhos.
+- **Rentabilidade:** retorno por cotas (aportes não distorcem), comparado com
+  CDI, Ibovespa e IPCA em 12 meses, no ano ou desde o início, e tabela mês a mês.
+- **Proventos:** dividendos, JCP e rendimentos calculados pelo histórico de
+  cada ativo e pela quantidade na data-ex; gráfico mensal, yield on cost e
+  estimativa para os próximos 12 meses.
+- **Alocação:** gráficos por classe e por ativo, metas por classe e sugestão
+  de onde colocar o próximo aporte.
+
+Sem o Supabase configurado, a aba funciona no modo "neste navegador" (sem
+login). Quando o login é ativado, quem já tinha dados no navegador pode
+importá-los para a conta com um clique.
 
 ### Topo fixo
 - **Faixa de última hora (LIVE FEED / AO VIVO):** manchetes de alto impacto,
@@ -126,36 +156,46 @@ Selic, IPCA+ e Prefixado por coluna, com Selic/CDI/IPCA reais no topo.
 
 ## 🚀 Publicar e manter o link no ar
 
-### GitHub Pages
-O workflow `.github/workflows/deploy.yml` gera o site estático **já com
-cotações, gráficos e notícias do momento** e publica na branch `gh-pages`.
-
-1. **Ative uma vez:** *Settings → Pages → Deploy from a branch → `gh-pages` /
-   `(root)`* (a branch aparece depois do primeiro run do workflow).
-2. O GitHub só roda agendamentos (`schedule`) na branch padrão: na `main` o
-   painel se republica a cada 15 min no pregão e de hora em hora fora dele.
-3. **Republicar na hora:** Actions → *Publicar InvestHub* → *Run workflow*.
-4. **Conferir se os dados são reais:** o passo *Conferir se as cotações vieram
-   da fonte real* imprime `fonte: yahoo` no log. Se aparecer `simulado`, o
-   Yahoo bloqueou aquele build; o próximo agendamento normalmente resolve.
-5. O GitHub pausa agendamentos em repositórios sem atividade há 60 dias:
-   basta rodar o workflow de novo.
-
 ### Vercel (cotações a cada minuto)
 1. Em **vercel.com**, entre com o GitHub e clique em **Add New… → Project → `investhub`**.
 2. Deixe **Root Directory** na raiz (Next.js é detectado sozinho).
 3. Clique em **Deploy**.
 
 Na Vercel o servidor revalida cotações a cada 60 s, gráficos e notícias a
-cada 5 min, sem rebuild. Não defina `STATIC_EXPORT` lá. Cada `git push` na
-`main` atualiza a produção sozinho.
+cada 5 min, sem rebuild. Cada `git push` na `main` atualiza a produção sozinho.
+
+### 🔐 Ativar o login da carteira (Supabase, plano gratuito)
+1. Em **supabase.com**, crie uma conta e um projeto (*New project*; região
+   **South America (São Paulo)**). Guarde a senha do banco.
+2. No projeto, abra **SQL Editor → New query**, cole todo o conteúdo de
+   [`supabase/migrations/20261202000000_carteira.sql`](supabase/migrations/20261202000000_carteira.sql)
+   e clique em **Run**. Isso cria as tabelas e as regras que garantem que cada
+   pessoa só veja a própria carteira.
+3. Em **Authentication → URL Configuration**:
+   - **Site URL:** `https://investhub10.vercel.app`
+   - **Redirect URLs:** `https://investhub10.vercel.app/**` (e, para testes
+     locais, `http://localhost:3000/**`).
+4. Em **Project Settings → API** (ou *Connect*), copie a **Project URL** e a
+   chave **anon public** (também chamada *publishable key*). Nunca use a
+   chave `service_role` no site.
+5. Na Vercel, em **Settings → Environment Variables**, crie:
+   - `NEXT_PUBLIC_SUPABASE_URL` = a Project URL
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` = a chave anon/publishable
+
+   Depois vá em **Deployments → ⋯ → Redeploy**.
+6. **E-mails:** o Supabase envia confirmação de cadastro, link mágico e
+   recuperação de senha, mas o envio gratuito é limitado a poucos e-mails por
+   hora. Para abrir o site ao público, configure um SMTP próprio em
+   **Authentication → Emails → SMTP Settings** (ex.: Resend, Brevo).
+7. **Login com Google (opcional):** em **Authentication → Sign In / Providers →
+   Google**, cole o Client ID e o Secret criados no Google Cloud (a página do
+   Supabase mostra a URL de callback para cadastrar lá). Depois crie
+   `NEXT_PUBLIC_AUTH_GOOGLE=1` na Vercel e faça um redeploy.
 
 **Resumo de IA:** em *Settings → Environment Variables*, crie
 `ANTHROPIC_API_KEY` (chave de console.anthropic.com) e faça um redeploy.
 Opcionais: `INSIGHT_MODEL` (modelo do Claude) e `INSIGHT_TTL_MINUTES`.
-No GitHub Pages, cadastre a mesma chave em *Settings → Secrets and variables →
-Actions* com o nome `ANTHROPIC_API_KEY`; o workflow reaproveita resumos
-recentes já publicados para não gastar a cada build.
+
 
 ### Instalar como app no celular
 - **iPhone (Safari):** Compartilhar → **Adicionar à Tela de Início**.
@@ -169,8 +209,11 @@ recentes já publicados para não gastar a cada build.
 npm install
 npm run dev                 # http://localhost:3000
 npm run build && npm start  # produção com servidor (igual à Vercel)
-npm run build:static        # export estático em ./out (igual ao GitHub Pages)
+npm test                    # testes dos cálculos da carteira
 ```
+
+Para testar o login localmente, crie um `.env.local` com
+`NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` do seu projeto.
 
 Em redes que exigem proxy HTTP, rode com `NODE_USE_ENV_PROXY=1` (Node 22+).
 Sem isso, o `fetch` do Node ignora o proxy e cotações e notícias caem no modo
@@ -181,10 +224,10 @@ framer-motion · TypeScript.
 
 ## Como funciona por dentro
 
-- **Dados no servidor/build:** os *Route Handlers* em `src/app/api/` são
-  estáticos (`force-static` + `revalidate`). No GitHub Pages viram arquivos
-  JSON no build; na Vercel são revalidados no servidor. O navegador nunca
-  chama Yahoo ou os veículos direto (sem CORS).
+- **Dados no servidor:** os *Route Handlers* em `src/app/api/` buscam Yahoo,
+  Banco Central e os veículos com cache (`revalidate`). O navegador nunca
+  chama essas fontes direto (sem CORS). O InvestHub publica só na Vercel: a
+  carteira precisa de rotas dinâmicas, que não existem num site estático.
 
   | Rota | Conteúdo |
   |---|---|
@@ -192,6 +235,14 @@ framer-motion · TypeScript.
   | `/api/market/history/<TICKER>.json` | as 6 séries do gráfico |
   | `/api/news.json` | central com os 10 veículos, sem duplicatas |
   | `/api/asset-news/<TICKER>.json` | notícias do ativo |
+  | `/api/portfolio/search?q=` | busca de ativos (B3, EUA, cripto) |
+  | `/api/portfolio/quotes?s=` | cotação atual dos ativos da carteira e do dólar |
+  | `/api/portfolio/history?s=&from=` | fechamentos, proventos e desdobramentos |
+  | `/api/portfolio/benchmarks?from=` | CDI, Selic, IPCA, Ibovespa e dólar |
+
+- **Carteira:** login e dados no Supabase (Auth + Postgres com Row Level
+  Security; o navegador usa só a chave pública). Os cálculos ficam em
+  `src/lib/portfolio/calc.ts`, sem rede nem React, cobertos por `npm test`.
 
 - **Estado no cliente:** três *stores* externos (`useSyncExternalStore`):
   - cotações reais, recarregadas a cada 60 s;
