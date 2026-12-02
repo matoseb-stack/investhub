@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Icon } from "@/components/ui/Icon";
 import { TickDot } from "@/components/ui/LivePrice";
+import { usePortfolio } from "@/hooks/usePortfolio";
 
 /** Status do pregão e horário da última negociação recebida. */
 function MarketStatus() {
@@ -31,9 +32,31 @@ interface AppHeaderProps {
   active: TabId;
   onChange: (tab: TabId) => void;
   onOpenBriefing: () => void;
+  onOpenPortfolio: () => void;
 }
 
-export function AppHeader({ active, onChange, onOpenBriefing }: AppHeaderProps) {
+/** "Entrar" para visitantes; iniciais de quem está logado (abre a carteira). */
+function AccountButton({ onClick }: { onClick: () => void }) {
+  const auth = usePortfolio((s) => s.auth);
+  if (auth.status === "loading" || auth.status === "local") return null;
+  if (auth.status === "signed_out") {
+    return (
+      <button type="button" onClick={onClick} className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-2.5 py-1.5 text-xs font-semibold text-white dark:text-slate-900">
+        <Icon name="user" className="size-4" />
+        <span className="hidden sm:inline">Entrar</span>
+      </button>
+    );
+  }
+  const label = auth.name || auth.email || "";
+  const initials = label.split(/[\s@.]+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("") || "?";
+  return (
+    <button type="button" onClick={onClick} title={`Minha carteira · ${label}`} aria-label="Abrir minha carteira" className="inline-flex size-8 items-center justify-center rounded-full bg-accent-soft text-xs font-bold text-accent">
+      {initials}
+    </button>
+  );
+}
+
+export function AppHeader({ active, onChange, onOpenBriefing, onOpenPortfolio }: AppHeaderProps) {
   return (
     <header className="border-b border-line bg-bg/85 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4 sm:h-16 sm:px-6 lg:px-8">
@@ -74,7 +97,7 @@ export function AppHeader({ active, onChange, onOpenBriefing }: AppHeaderProps) 
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 sm:gap-4">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <MarketStatus />
           <button
             type="button"
@@ -86,6 +109,7 @@ export function AppHeader({ active, onChange, onOpenBriefing }: AppHeaderProps) 
             <span className="hidden sm:inline">Resumo do dia</span>
           </button>
           <ThemeToggle />
+          <AccountButton onClick={onOpenPortfolio} />
         </div>
       </div>
     </header>
