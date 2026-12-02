@@ -168,15 +168,31 @@ export async function searchAssets(query: string): Promise<SearchResult[]> {
     86_400,
   );
   const results = (json.quotes ?? []).map(toResult).filter((r): r is SearchResult => r !== null);
-  // Ticker da B3 digitado por inteiro e fora da busca: confere direto na cotação.
-  if (B3_TICKER.test(q) && !results.some((r) => r.ticker === q)) {
-    try {
-      const quote = await fetchQuote(`${q}.SA`);
-      results.unshift({ symbol: `${q}.SA`, ticker: q, name: quote.name ?? q, asset_class: classifyB3(q, quote.name ?? ""), currency: "BRL", exchange: "B3" });
-    } catch {
-      // não existe
-    }
-  }
-  // Ticker exato primeiro.
-  return results.sort((a, b) => Number(b.ticker === q) - Number(a.ticker === q)).slice(0, 8);
+  // Tickers da B3 fora da busca do Yahoo: o ticker digitado por inteiro ou,
+  // para a raiz de 4 letras ("PETR"), as classes mais comuns (3, 4 e 11).
+  const candidates = B3_TICKER.test(q) ? [q] : /^[A-Z]{4}$/.test(q) ? [`${q}3`, `${q}4`, `${q}11`] : [];
+  const missing = candidates.filter((t) => !results.some((r) => r.ticker === t));
+  const found = await Promise.all(
+    missing.map(async (t): Promise<SearchResult | null> => {
+      try {
+        const quote = await fetchQuote(`${t}.SA`);
+        return { symbol: `${t}.SA`, ticker: t, name: quote.name ?? t, asset_class: classifyB3(t, quote.name ?? ""), currency: "BRL", exchange: "B3" };
+      } catch {
+        return null; // não existe
+      }
+    }),
+  );
+  results.push(...found.filter((r): r is SearchResult => r !== null));
+  // Ticker exato (ou da B3 começando pelo texto: "VALE" → VALE3), depois os que
+  // começam pelo texto, depois o resto; em cada grupo, B3, cripto e EUA.
+  const rank = (r: SearchResult) => {
+    const b3 = r.exchange === "B3";
+    const tier = r.ticker === q || (b3 && r.ticker.startsWith(q)) ? 0 : r.ticker.startsWith(q) ? 10 : 20;
+    return tier + (b3 ? 0 : r.asset_class === "cripto" ? 1 : 2);
+  };
+  return results
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => rank(a.r) - rank(b.r) || a.i - b.i)
+    .map(({ r }) => r)
+    .slice(0, 8);
 }
