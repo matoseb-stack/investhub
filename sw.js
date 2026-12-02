@@ -1,6 +1,6 @@
 /* Service worker: app shell offline + cache de assets. Caminhos relativos ao escopo
    para funcionar tanto na raiz (Vercel) quanto em subpasta (GitHub Pages). */
-const CACHE = "painel-investimentos-v2";
+const CACHE = "investhub-v1";
 const scope = new URL(self.registration.scope);
 const at = (path) => new URL(path, scope).toString();
 const SHELL = [at("./"), at("manifest.webmanifest"), at("icons/icon-192.png"), at("icons/icon-512.png")];
