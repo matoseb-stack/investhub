@@ -88,7 +88,7 @@ export function parseFeed(xml: string): RawFeedItem[] {
 export async function fetchFeed(url: string, revalidate: number): Promise<RawFeedItem[]> {
   const res = await fetch(url, {
     headers: {
-      "User-Agent": "Mozilla/5.0 (compatible; PainelInvestimentos/1.0; +leitor de RSS)",
+      "User-Agent": "Mozilla/5.0 (compatible; InvestHub/1.0; +leitor de RSS)",
       Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml",
     },
     signal: AbortSignal.timeout(10_000),

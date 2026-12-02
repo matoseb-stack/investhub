@@ -1,4 +1,4 @@
-package br.com.rotina.investimentos.ui.screens
+package br.com.investhub.ui.screens
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -33,15 +33,15 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import br.com.rotina.investimentos.ui.DashboardTab
-import br.com.rotina.investimentos.ui.MarketViewModel
-import br.com.rotina.investimentos.ui.components.Formats
-import br.com.rotina.investimentos.ui.components.LiveBadge
-import br.com.rotina.investimentos.ui.components.NeonTabs
-import br.com.rotina.investimentos.ui.components.neonBackdrop
-import br.com.rotina.investimentos.ui.theme.Neon
-import br.com.rotina.investimentos.ui.theme.NeonTheme
-import br.com.rotina.investimentos.ui.theme.TabularNumbers
+import br.com.investhub.ui.DashboardTab
+import br.com.investhub.ui.MarketViewModel
+import br.com.investhub.ui.components.Formats
+import br.com.investhub.ui.components.LiveBadge
+import br.com.investhub.ui.components.NeonTabs
+import br.com.investhub.ui.components.neonBackdrop
+import br.com.investhub.ui.theme.Neon
+import br.com.investhub.ui.theme.NeonTheme
+import br.com.investhub.ui.theme.TabularNumbers
 
 @Composable
 fun InvestmentDashboardScreen(viewModel: MarketViewModel = viewModel()) {

@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "br.com.rotina.investimentos"
+    namespace = "br.com.investhub"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "br.com.rotina.investimentos"
+        applicationId = "br.com.investhub"
         minSdk = 28
         targetSdk = 35
         versionCode = 1

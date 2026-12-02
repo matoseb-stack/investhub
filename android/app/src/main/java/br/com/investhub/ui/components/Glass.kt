@@ -1,4 +1,4 @@
-package br.com.rotina.investimentos.ui.components
+package br.com.investhub.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,7 +21,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import br.com.rotina.investimentos.ui.theme.Neon
+import br.com.investhub.ui.theme.Neon
 
 /** Card com glassmorphism sutil: gradiente translúcido + hairline que puxa a cor de destaque. */
 @Composable

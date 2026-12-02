@@ -1,4 +1,4 @@
-package br.com.rotina.investimentos.ui
+package br.com.investhub.ui
 
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -10,11 +10,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.lifecycle.ViewModel
-import br.com.rotina.investimentos.data.BondKind
-import br.com.rotina.investimentos.data.BondSeed
-import br.com.rotina.investimentos.data.MarketTick
-import br.com.rotina.investimentos.data.MockMarketDataSource
-import br.com.rotina.investimentos.data.StockSeed
+import br.com.investhub.data.BondKind
+import br.com.investhub.data.BondSeed
+import br.com.investhub.data.MarketTick
+import br.com.investhub.data.MockMarketDataSource
+import br.com.investhub.data.StockSeed
 
 private const val HISTORY_SIZE = 60
 

@@ -1,4 +1,4 @@
-package br.com.rotina.investimentos.ui.theme
+package br.com.investhub.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography

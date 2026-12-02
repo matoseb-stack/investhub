@@ -69,7 +69,7 @@ function isBusinessSection(url: string): boolean {
 
 async function fetchHtml(url: string): Promise<string> {
   const res = await fetch(url, {
-    headers: { "User-Agent": "PainelInvestimentos/1.0 (+leitor de manchetes)", Accept: "text/html" },
+    headers: { "User-Agent": "InvestHub/1.0 (+leitor de manchetes)", Accept: "text/html" },
     signal: AbortSignal.timeout(10_000),
     next: { revalidate: 900 },
   });

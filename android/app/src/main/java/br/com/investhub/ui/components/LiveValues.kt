@@ -1,4 +1,4 @@
-package br.com.rotina.investimentos.ui.components
+package br.com.investhub.ui.components
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
@@ -34,8 +34,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import br.com.rotina.investimentos.ui.theme.Neon
-import br.com.rotina.investimentos.ui.theme.TabularNumbers
+import br.com.investhub.ui.theme.Neon
+import br.com.investhub.ui.theme.TabularNumbers
 
 /**
  * Valor que "embaralha" a cada atualização: o número novo entra deslizando de

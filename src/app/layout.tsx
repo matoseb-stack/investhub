@@ -8,11 +8,11 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Painel de Investimentos",
-  description: "Cotações da B3, Tesouro Direto e notícias de mercado em tempo real.",
-  applicationName: "Painel de Investimentos",
+  title: "InvestHub",
+  description: "InvestHub: B3, bolsa americana, criptomoedas, Tesouro Direto e notícias de mercado em tempo real.",
+  applicationName: "InvestHub",
   manifest: withBase("/manifest.webmanifest"),
-  appleWebApp: { capable: true, title: "Investimentos", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "InvestHub", statusBarStyle: "default" },
   formatDetection: { telephone: false },
   icons: {
     icon: [{ url: withBase("/icons/icon-192.png"), sizes: "192x192", type: "image/png" }],

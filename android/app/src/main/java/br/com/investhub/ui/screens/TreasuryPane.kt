@@ -1,4 +1,4 @@
-package br.com.rotina.investimentos.ui.screens
+package br.com.investhub.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,15 +23,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import br.com.rotina.investimentos.data.BondKind
-import br.com.rotina.investimentos.data.MacroIndicator
-import br.com.rotina.investimentos.ui.LiveBond
-import br.com.rotina.investimentos.ui.components.Formats
-import br.com.rotina.investimentos.ui.components.GlassCard
-import br.com.rotina.investimentos.ui.components.LiveNumber
-import br.com.rotina.investimentos.ui.components.Sparkline
-import br.com.rotina.investimentos.ui.theme.Neon
-import br.com.rotina.investimentos.ui.theme.TabularNumbers
+import br.com.investhub.data.BondKind
+import br.com.investhub.data.MacroIndicator
+import br.com.investhub.ui.LiveBond
+import br.com.investhub.ui.components.Formats
+import br.com.investhub.ui.components.GlassCard
+import br.com.investhub.ui.components.LiveNumber
+import br.com.investhub.ui.components.Sparkline
+import br.com.investhub.ui.theme.Neon
+import br.com.investhub.ui.theme.TabularNumbers
 
 @Composable
 fun TreasuryPane(

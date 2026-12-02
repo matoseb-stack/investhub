@@ -1,4 +1,4 @@
-# Investimentos Neon — Painel em tempo real para tablet
+# InvestHub · Android — painel em tempo real para tablet
 
 App Android nativo (Kotlin + Jetpack Compose) com um painel de investimentos
 em tema **Dark Neon**: fundo `#000000`, cards com glassmorphism e abas neon
@@ -27,7 +27,7 @@ Requisitos: JDK 17+, Android SDK 35. minSdk 28.
 ## Estrutura
 
 ```
-app/src/main/java/br/com/rotina/investimentos/
+app/src/main/java/br/com/investhub/
 ├── MainActivity.kt
 ├── data/
 │   ├── MarketModels.kt            # seeds de ações/títulos e o MarketTick

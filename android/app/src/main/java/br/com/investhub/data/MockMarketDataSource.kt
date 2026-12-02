@@ -1,4 +1,4 @@
-package br.com.rotina.investimentos.data
+package br.com.investhub.data
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext

@@ -1,4 +1,4 @@
-package br.com.rotina.investimentos.ui.components
+package br.com.investhub.ui.components
 
 import java.text.NumberFormat
 import java.text.SimpleDateFormat

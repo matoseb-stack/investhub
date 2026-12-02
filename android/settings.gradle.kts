@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "InvestimentosNeon"
+rootProject.name = "InvestHub"
 include(":app")

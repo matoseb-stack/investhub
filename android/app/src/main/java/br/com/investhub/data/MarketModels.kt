@@ -1,4 +1,4 @@
-package br.com.rotina.investimentos.data
+package br.com.investhub.data
 
 /** Ação ou índice listado na B3, com o fechamento do pregão anterior como referência. */
 data class StockSeed(

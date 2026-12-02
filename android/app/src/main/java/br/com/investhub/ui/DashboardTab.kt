@@ -1,7 +1,7 @@
-package br.com.rotina.investimentos.ui
+package br.com.investhub.ui
 
 import androidx.compose.ui.graphics.Color
-import br.com.rotina.investimentos.ui.theme.Neon
+import br.com.investhub.ui.theme.Neon
 
 enum class DashboardTab(
     val number: String,

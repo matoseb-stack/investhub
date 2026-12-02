@@ -1,4 +1,4 @@
-package br.com.rotina.investimentos.ui.screens
+package br.com.investhub.ui.screens
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -32,11 +32,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import br.com.rotina.investimentos.ui.LiveQuote
-import br.com.rotina.investimentos.ui.components.Formats
-import br.com.rotina.investimentos.ui.components.GlassCard
-import br.com.rotina.investimentos.ui.components.LiveNumber
-import br.com.rotina.investimentos.ui.theme.Neon
+import br.com.investhub.ui.LiveQuote
+import br.com.investhub.ui.components.Formats
+import br.com.investhub.ui.components.GlassCard
+import br.com.investhub.ui.components.LiveNumber
+import br.com.investhub.ui.theme.Neon
 import kotlin.math.abs
 
 private const val RANK_SIZE = 6

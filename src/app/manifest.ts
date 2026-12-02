@@ -5,9 +5,9 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Painel de Investimentos",
-    short_name: "Investimentos",
-    description: "Cotações da B3, Tesouro Direto e notícias de mercado em tempo real.",
+    name: "InvestHub",
+    short_name: "InvestHub",
+    description: "InvestHub: B3, bolsa americana, criptomoedas, Tesouro Direto e notícias de mercado em tempo real.",
     start_url: withBase("/"),
     scope: withBase("/"),
     display: "standalone",

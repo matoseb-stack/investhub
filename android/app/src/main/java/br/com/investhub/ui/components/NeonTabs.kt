@@ -1,4 +1,4 @@
-package br.com.rotina.investimentos.ui.components
+package br.com.investhub.ui.components
 
 import androidx.compose.animation.animateColor
 import androidx.compose.animation.animateColorAsState
@@ -52,8 +52,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import br.com.rotina.investimentos.ui.DashboardTab
-import br.com.rotina.investimentos.ui.theme.Neon
+import br.com.investhub.ui.DashboardTab
+import br.com.investhub.ui.theme.Neon
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 

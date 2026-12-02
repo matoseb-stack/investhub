@@ -39,11 +39,9 @@ export function AppHeader({ active, onChange, onOpenBriefing }: AppHeaderProps) 
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4 sm:h-16 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="inline-flex size-8 items-center justify-center rounded-lg bg-accent text-sm font-bold text-white dark:text-slate-900" aria-hidden>
-            PI
+            IH
           </span>
-          <span className="truncate text-[15px] font-semibold tracking-tight">
-            <span className="hidden sm:inline">Painel de </span>Investimentos
-          </span>
+          <span className="truncate text-[15px] font-semibold tracking-tight">InvestHub</span>
         </div>
 
         {/* Abas no topo (tablet/desktop). No celular viram a barra inferior. */}

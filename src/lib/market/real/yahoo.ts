@@ -6,7 +6,7 @@ import "server-only";
  * ("^BVSP", "^GSPC", "BRL=X"). Cotações da B3 no Yahoo têm atraso de até ~15 min.
  */
 const HOSTS = ["https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com"];
-const USER_AGENT = "Mozilla/5.0 (compatible; PainelInvestimentos/1.0)";
+const USER_AGENT = "Mozilla/5.0 (compatible; InvestHub/1.0)";
 
 import type { StockSeed } from "../types";
 
